@@ -1,3 +1,5 @@
+from random import randint
+
 from fastapi import FastAPI, HTTPException
 from typing import Any
 from datetime import datetime
@@ -14,7 +16,7 @@ async def root():
 # Campaigns:
 # - campaign_id
 # - name
-# - due date
+# - due_date
 # - created_at
 
 # Pieces:
@@ -30,13 +32,13 @@ data : Any = [
     {
         "campaign_id": 1,
         "name" : "Summer post",
-        "due date" : datetime.now(),
+        "due_date" : datetime.now(),
         "created_at" : datetime.now()
     },
     {
         "campaign_id": 2,
         "name" : "Winter post",
-        "due date" : datetime.now(),
+        "due_date" : datetime.now(),
         "created_at" : datetime.now()
 
     }
@@ -55,4 +57,14 @@ async def read_campaign(id: int):
     
     raise HTTPException(status_code= 404)
 
+@app.post("/campaigns")
+async def create_campaign(body: dict[str, Any]):
 
+    new : Any = {
+        "campaign_id": randint(100,1000),
+        "name" : body.get("name"),
+        "due_date" : body.get("due_date"),
+        "created_at" : datetime.now()
+    }
+    data.append(new)
+    return{"campaign": new}
